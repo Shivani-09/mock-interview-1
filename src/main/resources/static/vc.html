@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Count vowels and consonants in a string!</title>
+<!-- Use Tailwind CSS for a modern, responsive design -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+	font-family: 'Inter', sans-serif;
+	background-color: #f3f4f6;
+}
+
+.container {
+	max-width: 900px;
+}
+</style>
+</head>
+<body
+	class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+	<!-- Main container for the application -->
+	<div
+		class="container mx-auto p-8 bg-white rounded-3xl shadow-xl space-y-8">
+		<h1 class="text-4xl font-extrabold text-center text-gray-800 mb-6">Count
+			vowels and consonants in a string - Results</h1>
+
+		<!-- Input and actions for String Count -->
+		<div
+			class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-md">
+			<h2 class="text-2xl font-bold text-gray-700 mb-4">Give a string or
+				Upload a File</h2>
+			<div
+				class="flex flex-col md:flex-row md:justify-between space-y-4 md:space-y-0 md:space-x-4">
+
+				<div class="flex items-center space-x-2 w-full md:w-1/2">
+					<label for="stringInput" class="text-gray-600 hidden md:inline">String:</label> 
+					<input type="text" id="stringInput"
+						placeholder="Enter a string here..."
+						class="flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+					<button id="submitButton"
+						class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold shadow-md">Submit</button>
+				</div>
+				
+				<div class="flex items-center space-x-2 w-full md:w-1/2">
+					<label for="fileInput" class="text-gray-600 hidden md:inline">File:</label> 
+					<input
+						type="file" id="fileInput" accept=".csv, .txt, .xlsx"
+						class="flex-1 text-sm border-gray-300 rounded-lg">
+					<button id="uploadButton"
+						class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-semibold shadow-md">
+						Upload File</button>
+				</div>
+
+			</div>
+
+			<!-- Auxiliary buttons and messages -->
+			<div class="flex justify-between items-center mt-4">
+				<div id="editButtons"
+					class="hidden space-x-2">
+					<!-- Only the Cancel button is needed when in edit mode -->
+					<button id="cancelButton"
+						class="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors shadow-md">Cancel Edit</button>
+				</div>
+				<button id="clearButton"
+					class="ml-auto px-4 py-2 bg-gray-400 text-white font-semibold rounded-lg hover:bg-gray-500 transition-colors shadow-md">
+					Clear Input</button>
+			</div>
+
+
+			<!-- Error/Success message box -->
+			<div id="messageBox"
+				class="hidden p-4 mt-4 rounded-xl"
+				role="alert">
+				<p id="messageContent"></p>
+			</div>
+			
+		</div>
+
+		<!-- List of reversed strings section -->
+		<div
+			class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-md">
+			<h2 class="text-2xl font-bold text-gray-700 mb-4">Saved Vowel
+				Consonant Count</h2>
+			<div id="stringList" class="space-y-4">
+				<!-- Strings' results will be dynamically added here -->
+			</div>
+			<p id="loadingMessage" class="text-center text-gray-500 italic mt-4">Loading
+				count results...</p>
+		</div>
+	</div>
+	<script src="vc.js"></script>
+
+</body>
+</html>
