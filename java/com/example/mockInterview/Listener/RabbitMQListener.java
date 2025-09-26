@@ -24,7 +24,7 @@ public class RabbitMQListener {
     // The method signature must now accept a FileProcessingRequest object
     @RabbitListener(queues = RabbitMQConfig.FILE_PROCESSING_REQUEST_QUEUE)
     
-    public void receiveAndProcessFile(FileProcessingRequest request) {
+    public void receiveAndProcessFile(FileProcessingRequest request) throws Exception {
         
     	System.out.println("RabbitMQ Listener: Received message for file: " + request.getOriginalFilename());
      
@@ -52,7 +52,7 @@ public class RabbitMQListener {
 
         try {
             // 5. If content and filename are valid, proceed with processing.
-            checkCharService.saveCharsFromFile(originalFilename, fileContent, s3Path);;
+            checkCharService.readAndSaveDataTypeFile(originalFilename, fileContent, s3Path);
             System.out.println("File processed successfully: " + originalFilename);
         } catch (IOException e) {
             System.err.println("Error processing file: " + originalFilename + " - " + e.getMessage());

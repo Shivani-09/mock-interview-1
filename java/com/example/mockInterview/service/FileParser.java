@@ -252,7 +252,7 @@ public class FileParser {
 	
 	// Csv File Processor
 
-	public <T> List<T> parseCharacterStream(InputStream stream, Function<Character, T> characterProcessor) throws IOException {
+	public <T> List<T> parseCsvCharacter(InputStream stream, Function<Character, T> characterProcessor) throws IOException {
         List<T> results = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             int ch;
@@ -266,6 +266,54 @@ public class FileParser {
             }
         }
         logger.info("parseCharacterStream returning a list of size: {}", results.size());
+        return results;
+    }
+	
+	//txt character file processor
+	
+	public <T> List<T> parseTxtCharacters(InputStream stream, Function<Character, T> characterProcessor) throws IOException {
+        List<T> results = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+            int ch;
+            while ((ch = reader.read()) != -1) {
+                char character = (char) ch;
+                // Exclude any whitespace characters or the Byte Order Mark (BOM)
+                if (!Character.isWhitespace(character) && character != '\ufeff') {
+                    T processedResult = characterProcessor.apply(character);
+                    results.add(processedResult);
+                }
+            }
+        }
+        logger.info("parseStreamCharacters (TXT/CSV) returned a list of size: {}", results.size());
+        return results;
+    }
+	
+	//xlsx character file processor
+	
+	public <T> List<T> parseXlsxCharacters(InputStream stream, Function<Character, T> characterProcessor) throws IOException {
+        List<T> results = new ArrayList<>();
+
+        try (Workbook workbook = new XSSFWorkbook(stream)) {
+            for (Sheet sheet : workbook) {
+                for (Row row : sheet) {
+                    for (Cell cell : row) {
+                        String cellContent = getCellValueAsString(cell);
+
+                        // Process the string content character by character
+                        if (!cellContent.isEmpty()) {
+                            for (char ch : cellContent.toCharArray()) {
+                                // Exclude any whitespace characters
+                                if (!Character.isWhitespace(ch)) {
+                                    T processedResult = characterProcessor.apply(ch);
+                                    results.add(processedResult);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        logger.info("parseXlsxCharacters returned a list of size: {}", results.size());
         return results;
     }
 }
